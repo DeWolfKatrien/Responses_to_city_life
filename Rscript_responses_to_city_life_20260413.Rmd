@@ -1,7 +1,5 @@
 ---
 title: "analysis article responses to city life"
-author: "De Wolf Katrien"
-date: "`r Sys.Date()`"
 output: 
  html_document:
       code_folding: show
@@ -12,10 +10,7 @@ editor_options:
     wrap: 72
 ---
 
-R-code for analysis: Version: 13 April 2026 corresponding author:
-[katrien.dewolf\@ugent.be](mailto:katrien.dewolf@ugent.be){.email} or
-[dewolf_katrien\@hotmail.com](mailto:dewolf_katrien@hotmail.com){.email}
-; orcid id: <https://orcid.org/0000-0002-9255-913X>
+R-code for analysis: Version: 13 April 2026 
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(message=FALSE, warnings=FALSE)
