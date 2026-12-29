@@ -35,9 +35,9 @@ version: 19 dec 2026
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(message=FALSE, warning=TRUE, fig.width=7, fig.height=4.5)
 #cache computationally intensive chunks; invalidate the cache when input files or the source script change.
-input_files <- c("SC22_field_data.csv", "BU_samplingsites2022_12radii_wide.csv",
-                 "SC22_urb_cat.csv", "SC22_colour_data.csv",
-                 "SC22_body_size_field_final.csv", "COORD_2022.txt",
+input_files <- c("data/SC22_field_data.csv", "data/BU_samplingsites2022_12radii_wide.csv",
+                 "data/SC22_urb_cat.csv", "data/SC22_colour_data.csv",
+                 "data/SC22_body_size_field_final.csv", "data/COORD_2022.txt",
                  knitr::current_input())
 input_files <- unique(input_files[file.exists(input_files)])
 knitr::opts_chunk$set(cache.extra = tools::md5sum(input_files))
@@ -73,15 +73,15 @@ dir.create("Tables", showWarnings = FALSE, recursive = TRUE)
 
 #set TRUE to display additional diagnostic plots in the HTML report.
 diagnostic_plots <- FALSE
-run_spatial_diagnostics <- file.exists("COORD_2022.txt")
+run_spatial_diagnostics <- file.exists("data/COORD_2022.txt")
 if (!run_spatial_diagnostics) {
   message("Exact sampling coordinates are unavailable; Figure S4 is skipped.")
 }
 
-required_inputs <- c("SC22_field_data.csv",
-                     "BU_samplingsites2022_12radii_wide.csv",
-                     "SC22_urb_cat.csv", "SC22_colour_data.csv",
-                     "SC22_body_size_field_final.csv")
+required_inputs <- c("data/SC22_field_data.csv",
+                     "data/BU_samplingsites2022_12radii_wide.csv",
+                     "data/SC22_urb_cat.csv", "data/SC22_colour_data.csv",
+                     "data/SC22_body_size_field_final.csv")
 missing_inputs <- required_inputs[!file.exists(required_inputs)]
 if (length(missing_inputs)) {
   stop("Missing required input files: ", paste(missing_inputs, collapse = ", "))
@@ -199,7 +199,7 @@ fwrite(results_wide, paste0("./BU_samplingsites2022_12radii_wide.csv"))
 ## Data import, transformations and plotting theme
 ```{r data}
 # 1. load field measurements and sampling information
-data.f <- read_delim("SC22_field_data.csv", na="")  #contains the temperature data + sampling details
+data.f <- read_delim("data/SC22_field_data.csv", na="")  #contains the temperature data + sampling details
 data.f$project <- as.factor(data.f$project)
 data.f$plotid <- as.factor(data.f$plotid)
 data.f$site <- as.factor(data.f$site)
@@ -219,10 +219,10 @@ data.f <- data.f %>%
          sampling_duration_min = sampling_stop_min - sampling_start_min)
 
 # 2. load urbanization data
-data.bu <- read_delim("BU_samplingsites2022_12radii_wide.csv", na="")
+data.bu <- read_delim("data/BU_samplingsites2022_12radii_wide.csv", na="")
 data.bu$site <- as.factor(data.bu$site)
 
-data.uc <- read_delim("SC22_urb_cat.csv", na="")
+data.uc <- read_delim("data/SC22_urb_cat.csv", na="")
 data.uc$site <- as.factor(data.uc$site)
 data.uc$U_landscape <- as.factor(data.uc$U_landscape)
 data.uc$U_landscape<- factor(data.uc$U_landscape, 
@@ -257,7 +257,7 @@ data.field <- data.field %>%
 
 # 5. load check and merge colouration data
 #Colouration measurements were obtained after calibration using SC22_spider_colour_calibration.qmd.
-data.c <- read_delim("SC22_colour_data.csv", na="")
+data.c <- read_delim("data/SC22_colour_data.csv", na="")
 #Ambiguous individual identifiers:
 #P02SR04A / P02SR04B: corresponds to SC22P02SR04 and SC22P02SR05
 #P25SR07A / P25SR07B: corresponds to SC22P25SR07 and SC22P25SR08
@@ -281,7 +281,7 @@ adjust <- tibble::tibble(
 data.colour <- rows_update(data.colour, adjust, by = "spider")
 
 # 7. load morphological measurements and calculate cross prominence as the ratio of estimated cross area to abdomen area
-data.bz <- read_delim("SC22_body_size_field_final.csv", na="")
+data.bz <- read_delim("data/SC22_body_size_field_final.csv", na="")
 data.bz<- data.bz %>% 
   mutate(cross_area = cross_length*cross_width)  
 data.bz<- data.bz %>% 
@@ -3441,7 +3441,7 @@ variance_partition_final %>%
 ```{r spatial_univariate_diagnostics, eval=run_spatial_diagnostics}
 #coordinates per sampling site
 #example of how to execute this analysis; the actual coordinates file is not publicly provided
-site_coords <- read.delim("COORD_2022.txt", header = TRUE, dec = ".") %>%
+site_coords <- read.delim("data/COORD_2022.txt", header = TRUE, dec = ".") %>%
   select(site, LONGITUDE, LATITUDE)
 
 #function to calculate site-averaged residuals and construct spline correlograms
