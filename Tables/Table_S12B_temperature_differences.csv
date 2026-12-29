@@ -1,0 +1,6 @@
+"Response variable","Without sampling hour β (SE)","P-value (without hour)","With sampling hour β (SE)","P-value (with hour)"
+"hub–ambient","-0.027 (0.020)","0.181","-0.007 (0.021)","0.738"
+"hub–retreat","-0.069 (0.024)","0.004","-0.090 (0.030)","0.003"
+"spider–hub","-0.016 (0.044)","0.724","0.017 (0.054)","0.754"
+"spider–retreat","0.002 (0.049)","0.964","-0.014 (0.052)","0.794"
+"spider–ambient","-0.002 (0.042)","0.963","0.031 (0.045)","0.499"

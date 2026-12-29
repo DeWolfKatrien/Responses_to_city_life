@@ -1,0 +1,5 @@
+"Response variable","Without sampling hour β (SE)","P-value (without hour)","With sampling hour β (SE)","P-value (with hour)"
+"hub","0.973 (0.020)","0.181","0.993 (0.021)","0.738"
+"spider(with position)","0.998 (0.042)","0.963","1.031 (0.045)","0.499"
+"spider(without position)","1.009 (0.042)","0.822","1.041 (0.046)","0.367"
+,"1.048 (0.033)","0.143","1.085 (0.037)","0.020"

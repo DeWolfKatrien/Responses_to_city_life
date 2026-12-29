@@ -1,0 +1,14 @@
+"Response variable","N","Selected radius (m)","Additional fixed effects","Among landscapes (%)","Among sites within landscapes (%)","Within sites (%)"
+"Body length",455,4000,"—",6.3,4.8,88.8
+"Abdomen area",455,4000,"—",1.6,9.5,88.9
+"Size-corrected abdomen area",455,250,"log(body length) + %BUA × log(body length)",0.3,7.3,92.4
+"Whole-abdomen brightness",455,4000,"—",8.8,5.3,85.9
+"White cross brightness",452,200,"—",4.3,3.1,92.6
+"Brown background brightness",455,4000,"—",6.9,1.4,91.7
+"Cross prominence index",430,3200,"—",0,0.5,99.5
+"hub–ambient",455,50,"—",3.7,0,96.3
+"retreat–ambient",455,200,"—",6.5,0.7,92.8
+"hub–retreat",455,200,"—",2.4,0,97.6
+"spider–hub",281,1000,"—",1.7,28.7,69.6
+"spider–retreat",174,200,"—",23.3,0.1,76.6
+"spider–ambient",455,100,"spider position",12.8,9,78.3

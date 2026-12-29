@@ -1,0 +1,14 @@
+"Trait","N","Convergence","Positive_Hessian","Uniformity_P","Dispersion_P"
+"Body length",455,0,TRUE,0.446374699547031,0.448
+"Abdomen area",455,0,TRUE,0.831703176317115,0.424
+"Size-corrected abdomen area",455,0,TRUE,0.364747679810762,0.504
+"Cross prominence index",430,0,TRUE,0.503108400128987,0.944
+"Whole-abdomen brightness",455,0,TRUE,0.0376755679177393,0.408
+"White cross brightness",452,0,TRUE,0.00474205500828923,0.528
+"Brown background brightness",455,0,TRUE,3.40706462591699e-05,0.544
+"retreat–ambient",455,0,TRUE,2.48780806720625e-09,0.544
+"spider–ambient",455,0,TRUE,0.00379457472567436,0.352
+"spider–retreat",174,0,TRUE,0.30598102007524,0.376
+"spider–hub",281,0,TRUE,0.022222590741074,0.184
+"hub–ambient",455,0,TRUE,3.0383480533313e-05,0.688
+"hub–retreat",455,0,TRUE,4.48673213775333e-08,0.792
