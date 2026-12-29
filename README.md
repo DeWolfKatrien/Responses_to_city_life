@@ -7,10 +7,10 @@ This repository contains the data and R code associated with the manuscript by D
 We investigated morphological, colouration and thermal responses to urbanization in 455 adult female *Araneus diadematus* sampled across 54 sites nested within 27 landscapes in northern Belgium.
 
 ## Repository contents
-
+- R Markdown script and rendered analystical output.
 - `data/`: datasets used in the statistical analyses and accompanying variable descriptions.
-- `analysis/`: R scripts, R Markdown files and rendered analytical output.
-- `figures/`: figures associated with the manuscript.
+- `Figures/`: figures associated with the manuscript.
+- `Tables/` : tables associated with the manuscript.
 
 ## Reproducibility
 
