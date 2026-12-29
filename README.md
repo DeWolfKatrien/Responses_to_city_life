@@ -8,7 +8,7 @@ We investigated morphological, colouration and thermal responses to urbanization
 
 ## Repository contents
 - R Markdown script and rendered analystical output.
-- `data/`: datasets used in the statistical analyses and accompanying variable descriptions.
+- `data/`: datasets used in the statistical analyses
 - `Figures/`: figures associated with the manuscript.
 - `Tables/` : tables associated with the manuscript.
 
